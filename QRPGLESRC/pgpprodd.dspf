@@ -1,0 +1,32 @@
+     A*%%TS  SD  20261127  100043  JFLANARY    REL-V7R5M0  5770-WDS
+     A*%%EC
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      INDARA
+     A                                      CF03
+     A                                      CF05
+     A                                      CF12
+     A          R WINDOWFMT1
+     A*%%TS  SD  20261125  124747  JFLANARY    REL-V7R5M0  5770-WDS
+     A                                      WINDOW(2 2 20  98 *NOMSGLIN)
+     A          R REASONFMT
+     A*%%TS  SD  20261125  154943  JFLANARY    REL-V7R5M0  5770-WDS
+     A                                      WINDOW(WINDOWFMT1)
+     A            TITLE         40A  O  3 31
+     A            SCRDATE       10A  O  3  4
+     A            SCRTIME        8A  O  3 88
+     A                                  5 16'Reason:'
+     A            REASON1       60A  B  5 27CHECK(LC)
+     A            REASON2       60A  B  6 27CHECK(LC)
+     A            REASON3       60A  B  7 27CHECK(LC)
+     A            REASON4       60A  B  8 27CHECK(LC)
+     A            REASON5       60A  B  9 27CHECK(LC)
+     A                                 19  2'F3=Cancel'
+     A                                      COLOR(BLU)
+     A                                 19 14'F5=Submit'
+     A                                      COLOR(BLU)
+     A                                 19 28'F12=Cancel'
+     A                                      COLOR(BLU)
+     A          R DUMMY
+     A*%%TS  SD  20261127  100043  JFLANARY    REL-V7R5M0  5770-WDS
+     A                                      ASSUME
+     A            FLD001         1A  O  3  5

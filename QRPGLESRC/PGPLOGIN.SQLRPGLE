@@ -62,7 +62,7 @@ EndIf;
 
 // No token was available, or another sign-on claimed it first.
 Open PGPLOGIND;
-Write DUMMY;
+Write WINDOWFMT1;
 Exfmt NOTOKENFMT;
 
 command = 'ENDPASTHR';
@@ -72,3 +72,4 @@ QCMDEXC(command : commandLength);
 Close PGPLOGIND;
 *InLR = *On;
 Return;
+

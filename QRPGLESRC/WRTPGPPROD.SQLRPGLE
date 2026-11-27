@@ -41,7 +41,7 @@ Dcl-S productMessage Char(5000) Inz(*Blanks);
 Dcl-Ds productRecord LikeRec(PGPPROD : *Output);
 
 Open PGPPRODD;
-Write DUMMY;
+write dummy;
 Write WINDOWFMT1;
 
 Dow *On;
@@ -62,6 +62,8 @@ Dow *On;
   // PGPPROD.UNIQUEID is CHAR(26), while GETGUID returns CHAR(36).
   uniqueId26 = %Subst(uniqueId : 1 : %Size(uniqueId26));
   productRecord.USERID = PSDS.UserId;
+  productRecord.TOKENUSED = 'N';
+  productRecord.DEVICEID = *Blanks;
   productRecord.ENTERTS = %Timestamp();
   productRecord.USEDTS = *LOVAL;
   productRecord.UNIQUEID = uniqueId26;
@@ -84,3 +86,5 @@ EndDo;
 Close PGPPRODD;
 *InLR = *On;
 Return;
+Return;
+
