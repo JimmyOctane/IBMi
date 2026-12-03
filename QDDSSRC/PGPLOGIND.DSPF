@@ -6,13 +6,12 @@
      A                                      DSPSIZ(27 132 *DS4)
      A                                      INDARA
      A          R WINDOWFMT1
-     A                                      WINDOW(8 17 7 98 *NOMSGLIN)
+     A                                      WINDOW(8 16 7 50 *NOMSGLIN)
      A          R NOTOKENFMT
      A                                      WINDOW(WINDOWFMT1)
-     A                                  1 28'Production Sign-on'
+     A                                  1 16'Production Sign-on'
      A                                      DSPATR(HI)
-     A                                  3  8'No production tokens found.'
-     A                                  5  8'Please contact your administrator.'
+     A            MESSAGE1      34A  O  3  8
      A                                  7  8'Press Enter to continue.'
      A          R DUMMY
      A*%%TS  SD  20261127  084109  JFLANARY    REL-V7R5M0  5770-WDS

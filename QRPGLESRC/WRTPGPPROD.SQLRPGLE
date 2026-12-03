@@ -56,6 +56,22 @@ Dow *On;
     Leave;
   EndIf;
 
+  // Only F5 submits the message.  Do not write a record for Enter or
+  // another non-cancel key while redisplaying the prompt.
+  If displayInfo.FunctionKey <> X'35';
+    Iter;
+  EndIf;
+
+  // Require at least one note line before allowing F5 to submit.
+  If %Trim(REASON1) = ''
+     And %Trim(REASON2) = ''
+     And %Trim(REASON3) = ''
+     And %Trim(REASON4) = ''
+     And %Trim(REASON5) = '';
+    VALIDMSG = 'Enter a note before pressing F5.';
+    Iter;
+  EndIf;
+
   productMessage = REASON1 + REASON2 + REASON3 + REASON4 + REASON5;
   uniqueId = ReturnGUID();
 
@@ -76,11 +92,9 @@ Dow *On;
     Leave;
   EndMon;
 
-  If displayInfo.FunctionKey = X'35';
-    commandString = 'STRPASTHR RMTLOCNAME(ECMPRDSK)';
-    OutErrorDS = runIBMCommand(commandString);
-    Leave;
-  EndIf;
+  commandString = 'STRPASTHR RMTLOCNAME(ECMPRDSK)';
+  OutErrorDS = runIBMCommand(commandString);
+  Leave;
 EndDo;
 
 Close PGPPRODD;

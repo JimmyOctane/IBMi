@@ -20,6 +20,9 @@
      A            REASON3       60A  B  7 27CHECK(LC)
      A            REASON4       60A  B  8 27CHECK(LC)
      A            REASON5       60A  B  9 27CHECK(LC)
+     A            VALIDMSG      40A  O 11 27
+     A                                      DSPATR(HI)
+     A                                      COLOR(WHT)
      A                                 19  2'F3=Cancel'
      A                                      COLOR(BLU)
      A                                 19 14'F5=Submit'
